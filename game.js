@@ -12,6 +12,7 @@ const ROWS = canvas.height / TILE;
 const PLAYER_SPEED = 2.3;
 const ENEMY_SPEED = 1.35;
 const BULLET_SPEED = 5.4;
+const PLAYER_SPAWN = { x: 10 * TILE + 3, y: 17 * TILE + 3 };
 const DIRS = {
   up: { x: 0, y: -1 },
   down: { x: 0, y: 1 },
@@ -55,7 +56,7 @@ const keys = new Set();
 
 function resetGame() {
   map = level.map((row) => row.padEnd(COLS, ".").split(""));
-  player = makeTank(10 * TILE + 3, 15 * TILE + 3, "up", "player");
+  player = makeTank(PLAYER_SPAWN.x, PLAYER_SPAWN.y, "up", "player");
   enemies = [];
   bullets = [];
   score = 0;
@@ -245,8 +246,8 @@ function updateBullets() {
       if (lives <= 0) {
         endGame(false);
       } else {
-        player.x = 10 * TILE + 3;
-        player.y = 15 * TILE + 3;
+        player.x = PLAYER_SPAWN.x;
+        player.y = PLAYER_SPAWN.y;
         player.dir = "up";
       }
     }
