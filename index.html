@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>坦克大战</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="game-panel" aria-label="坦克大战游戏">
+      <div class="hud">
+        <div>
+          <span class="label">分数</span>
+          <strong id="score">0</strong>
+        </div>
+        <div>
+          <span class="label">生命</span>
+          <strong id="lives">3</strong>
+        </div>
+        <div>
+          <span class="label">敌军</span>
+          <strong id="enemies">0</strong>
+        </div>
+        <button id="restart" type="button" title="重新开始">重开</button>
+      </div>
+      <canvas id="game" width="720" height="540" aria-label="坦克大战画布"></canvas>
+      <div id="message" class="message" hidden></div>
+    </section>
+    <aside class="side-panel">
+      <h1>坦克大战</h1>
+      <p>守住基地，击毁所有敌军。砖墙可以被打碎，钢墙无法摧毁。</p>
+      <div class="controls">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移动</span></div>
+        <div><kbd>空格</kbd><span>开火</span></div>
+        <div><kbd>P</kbd><span>暂停</span></div>
+      </div>
+    </aside>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
